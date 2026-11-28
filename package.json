@@ -1,0 +1,51 @@
+{
+  "name": "sk-juridico-supabase",
+  "version": "1.0.0",
+  "description": "sk-juridico-supabase",
+  "author": "Maikon",
+  "private": true,
+  "main": "electron/main.cjs",
+  "portaDoPrograma": 7861,
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.maikonadvogadomgalt.skjuridicosupabase.pc",
+    "productName": "sk-juridico-supabase",
+    "executableName": "sk-juridico-supabase",
+    "directories": {
+      "output": "release"
+    },
+    "asar": false,
+    "files": [
+      "**/*",
+      "!android/**",
+      "!.github/**",
+      "!release/**",
+      "!exe/**",
+      "!node_modules/.cache/**",
+      "!*.zip",
+      "!.sk/**",
+      "!apk.config.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icons/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "sk-juridico-supabase",
+      "artifactName": "sk-juridico-supabase-Instalar.exe"
+    },
+    "portable": {
+      "artifactName": "sk-juridico-supabase-sem-instalar.exe"
+    }
+  }
+}
